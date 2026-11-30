@@ -18,7 +18,7 @@ namespace DesafioSprint03_Web.Repositories
         }
         public async Task Adicionar(Lanche lanche)
         {
-            _context.Lanches.AddAsync(lanche);
+            await _context.Lanches.AddAsync(lanche);
             await _context.SaveChangesAsync();
         }
 

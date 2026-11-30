@@ -60,7 +60,9 @@ namespace DesafioSprint03_Web.Services
                 Subject = new ClaimsIdentity(new[]
                 {
                         new Claim(ClaimTypes.NameIdentifier, usuario.Id.ToString()),
-                        new Claim(ClaimTypes.Name, usuario.Nome, "Admin")
+                        new Claim(ClaimTypes.Name, usuario.Nome),
+                        new Claim(ClaimTypes.Role, usuario.perfil)
+
                     }),
                 Expires = DateTime.UtcNow.AddHours(1),
                 SigningCredentials = new SigningCredentials(

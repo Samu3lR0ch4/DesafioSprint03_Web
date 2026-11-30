@@ -1,6 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using DesafioSprint03_Web.Repositories;
+﻿using Microsoft.AspNetCore.Mvc;
 using DesafioSprint03_Web.Services;
 using DesafioSprint03_Web.DTOs;
 using Microsoft.AspNetCore.Authorization;

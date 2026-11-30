@@ -103,11 +103,11 @@ namespace DesafioSprint03_Web.Migrations
                         .HasColumnType("longtext");
 
                     b.Property<decimal>("ValorTotal")
-                        .HasColumnType("decimal(65,30)");
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
 
-                    b.Property<string>("usuarioId")
-                        .IsRequired()
-                        .HasColumnType("varchar(255)");
+                    b.Property<int>("usuarioId")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
@@ -118,8 +118,11 @@ namespace DesafioSprint03_Web.Migrations
 
             modelBuilder.Entity("DesafioSprint03_Web.Models.Usuario", b =>
                 {
-                    b.Property<string>("Id")
-                        .HasColumnType("varchar(255)");
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -134,8 +137,8 @@ namespace DesafioSprint03_Web.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
-                    b.Property<int>("Telefone")
-                        .HasColumnType("int");
+                    b.Property<string>("Telefone")
+                        .HasColumnType("longtext");
 
                     b.Property<string>("perfil")
                         .IsRequired()

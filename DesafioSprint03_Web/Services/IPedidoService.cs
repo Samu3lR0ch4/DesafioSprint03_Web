@@ -7,6 +7,8 @@ namespace DesafioSprint03_Web.Services
 
         Task<IEnumerable<Pedido>> ListarTodos();
 
-        Task Criar(PedidoDTO pedidoDTO);
+        Task<IEnumerable<Pedido>> ListarPorUsuario(int usuarioId);
+
+        Task Criar(PedidoDTO pedidoDTO, int usuarioId);
     }
 }

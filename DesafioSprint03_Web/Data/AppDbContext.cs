@@ -1,7 +1,6 @@
 ﻿
 using Microsoft.EntityFrameworkCore;
 using DesafioSprint03_Web.Models;
-using System.Security.Cryptography.X509Certificates;
 
 namespace DesafioSprint03_Web.Data
 {
@@ -15,6 +14,24 @@ namespace DesafioSprint03_Web.Data
         public DbSet<Pedido> Pedidos { get; set; }
         public DbSet<ItemPedido> ItensPedido { get; set; }
         public DbSet<Usuario> Usuarios { get; set; }
+
+
+
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<Pedido>()
+                .HasOne(p => p.Usuario)
+                .WithMany()
+                .HasForeignKey(p => p.usuarioId);
+
+            modelBuilder.Entity<Pedido>()
+            .Property(p => p.ValorTotal)
+            .HasPrecision(10, 2);
+        }
+
 
     }
 }

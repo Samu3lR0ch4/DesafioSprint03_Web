@@ -1,5 +1,4 @@
-﻿using DesafioSprint03_Web.Models;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace DesafioSprint03_Web.DTOs
 {
@@ -7,19 +6,10 @@ namespace DesafioSprint03_Web.DTOs
     {
 
         [Required]
-        public string usuarioId { get; set; }
-        [Required]
-        public Usuario? Usuario { get; set; }
-        [Required]
-        public DateTime DataPedido { get; set; } = DateTime.Now;
-        [Required]
-        public string Status { get; set; } = "Pendente";
+        public string FormaPagamento { get; set; }
 
         [Required]
-        public string FormaPagamento { get; set; } 
+        public List<ItemPedidoDTO> Itens { get; set; } = new List<ItemPedidoDTO>();
 
-        [Required]
-
-        public decimal ValorTotal { get; set; }
     }
 }

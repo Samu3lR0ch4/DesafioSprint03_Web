@@ -1,5 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-using System.Runtime.CompilerServices;   
+﻿using System.ComponentModel.DataAnnotations;   
 
 namespace DesafioSprint03_Web.Models
 {

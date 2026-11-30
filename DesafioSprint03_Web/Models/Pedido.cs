@@ -5,7 +5,7 @@ namespace DesafioSprint03_Web.Models
     public class Pedido
     {
         public int Id { get; set; }   
-        public string usuarioId { get; set; } = string.Empty;
+        public int usuarioId { get; set; }
         public Usuario? Usuario { get; set; }
         public DateTime DataPedido { get; set; } = DateTime.Now;     
         public string Status { get; set; } = "Pendente";

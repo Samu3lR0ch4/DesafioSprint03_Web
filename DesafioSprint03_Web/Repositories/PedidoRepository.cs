@@ -17,9 +17,17 @@ namespace DesafioSprint03_Web.Repositories
         }
         public async Task Adicionar(Pedido pedido)
         {
-            _context.Pedidos.AddAsync(pedido);
+            await _context.Pedidos.AddAsync(pedido);
             await _context.SaveChangesAsync();
+
         }
-    
+        public async Task<IEnumerable<Pedido>> ListarPorUsuario(int usuarioId)
+        {
+            return await _context.Pedidos
+                .Where(p => p.usuarioId == usuarioId)
+                .Include(p => p.ItensPedido)
+                .ToListAsync();
+        }
+
     }
 }
