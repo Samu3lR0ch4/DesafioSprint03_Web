@@ -10,5 +10,9 @@ namespace DesafioSprint03_Web.Services
         Task<IEnumerable<Pedido>> ListarPorUsuario(int usuarioId);
 
         Task Criar(PedidoDTO pedidoDTO, int usuarioId);
+
+        Task AtualizarStatus(int id, string status);
+
+        Task Excluir(int id);
     }
 }

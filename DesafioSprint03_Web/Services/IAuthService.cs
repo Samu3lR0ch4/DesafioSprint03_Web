@@ -6,5 +6,7 @@ namespace DesafioSprint03_Web.Services
     {
         Task Registrar(RegistroDTO dto);
         Task <string> Login(LoginDTO dto);
+
+        Task RegistrarAdmin(RegistroDTO dto);
     }
 }

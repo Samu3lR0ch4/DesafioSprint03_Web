@@ -11,7 +11,12 @@ using System.Text;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.ReferenceHandler =
+            System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
+    });
 
 // Swagger configuration
 builder.Services.AddEndpointsApiExplorer();
@@ -89,6 +94,19 @@ builder.Services.AddSwaggerGen(c =>
 });
 
 
+// Configuração CORS para permitir acesso do Angular
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AngularFrontend", policy =>
+    {
+        policy
+            .WithOrigins("http://localhost:4200")
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
+
+
 // Builder Compilador
 var app = builder.Build();
 
@@ -104,6 +122,8 @@ app.UseHttpsRedirection();
 app.UseDefaultFiles();
 
 app.UseStaticFiles();
+
+app.UseCors("AngularFrontend");
 
 app.UseAuthentication();
 

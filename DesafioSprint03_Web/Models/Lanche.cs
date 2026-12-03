@@ -1,5 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
-
+using System.Text.Json.Serialization;
 namespace DesafioSprint03_Web.Models
 {
     public class Lanche
@@ -16,7 +16,8 @@ namespace DesafioSprint03_Web.Models
             [Required]
             public string categoria { get; set; } = string.Empty;
 
-            public ICollection<ItemPedido> ItensPedido { get; set; } = new List<ItemPedido>();
+        [JsonIgnore]
+        public ICollection<ItemPedido> ItensPedido { get; set; } = new List<ItemPedido>();
 
     }
 }

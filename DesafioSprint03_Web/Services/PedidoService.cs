@@ -22,11 +22,13 @@ namespace DesafioSprint03_Web.Services
         {
             return await _pedidoRepository.ListarTodos();
         }
+
         public async Task<IEnumerable<Pedido>> ListarPorUsuario(int usuarioId)
         {
             return await _pedidoRepository.ListarPorUsuario(usuarioId);
         }
 
+        // CRIAR PEDIDO
         public async Task Criar(PedidoDTO pedidoDTO, int usuarioId)
         {
             var formasPermitidas = new[]
@@ -92,6 +94,52 @@ namespace DesafioSprint03_Web.Services
             }
 
             await _pedidoRepository.Adicionar(pedido);
+        }
+
+        // EXCLUIR PEDIDO
+        public async Task Excluir(int id)
+        {
+            var pedido = await _pedidoRepository.BuscarPorId(id);
+
+            if (pedido == null)
+            {
+                throw new Exception("Pedido não encontrado.");
+            }
+
+            await _pedidoRepository.Excluir(pedido);
+        }
+
+        // ATUALIZAR STATUS DO PEDIDO
+        public async Task AtualizarStatus(int id, string status)
+        {
+            var statusPermitidos = new[]
+            {
+                "Pendente",
+                "Em preparo",
+                "Saiu para entrega",
+                "Entregue"
+            };
+
+            if (string.IsNullOrWhiteSpace(status) ||
+                !statusPermitidos.Contains(
+                    status,
+                    StringComparer.OrdinalIgnoreCase))
+            {
+                throw new Exception("Status inválido.");
+            }
+
+            var pedido = await _pedidoRepository.BuscarPorId(id);
+
+            if (pedido == null)
+            {
+                throw new Exception("Pedido não encontrado.");
+            }
+
+            pedido.Status = statusPermitidos.First(
+                s => s.Equals(status, StringComparison.OrdinalIgnoreCase)
+            );
+
+            await _pedidoRepository.Atualizar(pedido);
         }
     }
 }

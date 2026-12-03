@@ -18,6 +18,7 @@ namespace DesafioSprint03_Web.Controllers
             _pedidoService = pedidoService;
         }
 
+        // LISTAR PEDIDOS
         [Authorize(Roles = "Cliente,Admin")]
         [HttpGet]
         public async Task<IActionResult> Get()
@@ -38,6 +39,7 @@ namespace DesafioSprint03_Web.Controllers
             return Ok(await _pedidoService.ListarPorUsuario(usuarioId));
         }
 
+        // CRIAR PEDIDO
         [Authorize(Roles = "Cliente,Admin")]
         [HttpPost]
         public async Task<IActionResult> Post([FromBody] PedidoDTO pedido)
@@ -55,6 +57,48 @@ namespace DesafioSprint03_Web.Controllers
                 await _pedidoService.Criar(pedido, usuarioId);
 
                 return Ok("Pedido cadastrado com sucesso!");
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        // ATUALIZAR STATUS DO PEDIDO
+        [Authorize(Roles = "Admin")]
+        [HttpPut("{id}/status")]
+        public async Task<IActionResult> AtualizarStatus(
+            int id,
+            [FromBody] string status)
+        {
+            try
+            {
+                await _pedidoService.AtualizarStatus(id, status);
+
+                return Ok(new
+                {
+                    mensagem = "Status do pedido atualizado com sucesso!"
+                });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        // EXCLUIR PEDIDO
+        [Authorize(Roles = "Admin")]
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Excluir(int id)
+        {
+            try
+            {
+                await _pedidoService.Excluir(id);
+
+                return Ok(new
+                {
+                    mensagem = "Pedido excluído com sucesso!"
+                });
             }
             catch (Exception ex)
             {

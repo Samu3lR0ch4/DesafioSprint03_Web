@@ -7,6 +7,14 @@ namespace DesafioSprint03_Web.Repositories
 
         Task<IEnumerable<Pedido>> ListarPorUsuario(int usuarioId);
 
+        Task<Pedido?> BuscarPorId(int id);
+
         Task Adicionar(Pedido pedido);
+
+        Task Atualizar(Pedido pedido);
+
+        Task Excluir(Pedido pedido);
+
+
     }
 }
