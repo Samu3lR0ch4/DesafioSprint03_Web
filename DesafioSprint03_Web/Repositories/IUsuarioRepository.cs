@@ -4,9 +4,20 @@ namespace DesafioSprint03_Web.Repositories
     public interface IUsuarioRepository
     {
         Task<IEnumerable<Usuario>> ListarTodos();
+
+        Task<Usuario?> BuscarPorId(int id);
+
         Task<Usuario?> BuscarPorNome(string nome);
+
         Task<Usuario?> BuscarPorEmail(string email);
+
+        Task<bool> PossuiPedidos(int id);
+
         Task Adicionar(Usuario usuario);
+
+        Task Atualizar(Usuario usuario);
+
+        Task Remover(Usuario usuario);
 
 
     }
