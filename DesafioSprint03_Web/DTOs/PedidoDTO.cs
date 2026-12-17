@@ -1,15 +1,37 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿
+using System.ComponentModel.DataAnnotations;
 
 namespace DesafioSprint03_Web.DTOs
 {
     public class PedidoDTO
     {
+        [Required]
+        public string FormaPagamento { get; set; } = string.Empty;
 
         [Required]
-        public string FormaPagamento { get; set; }
+        public string CEP { get; set; } = string.Empty;
 
         [Required]
-        public List<ItemPedidoDTO> Itens { get; set; } = new List<ItemPedidoDTO>();
+        public string Logradouro { get; set; } = string.Empty;
 
+        [Required]
+        public string Numero { get; set; } = string.Empty;
+
+        [Required]
+        public string Bairro { get; set; } = string.Empty;
+
+        [Required]
+        public string Cidade { get; set; } = string.Empty;
+
+        [Required]
+        public string Estado { get; set; } = string.Empty;
+
+        public string? Complemento { get; set; }
+
+        public string? Referencia { get; set; }
+
+        public List<ItemPedidoDTO> Itens { get; set; } = new();
+
+        public List<PedidoComboDTO> Combos { get; set; } = new();
     }
 }

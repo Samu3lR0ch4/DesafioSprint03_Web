@@ -45,6 +45,12 @@ namespace DesafioSprint03_Web.Repositories
                 .AnyAsync(p => p.usuarioId == id);
         }
 
+        public async Task<int> ContarAdministradores()
+        {
+            return await _context.Usuarios
+                .CountAsync(u => u.perfil == "Admin");
+        }
+
         public async Task Adicionar(Usuario usuario)
         {
             await _context.Usuarios.AddAsync(usuario);

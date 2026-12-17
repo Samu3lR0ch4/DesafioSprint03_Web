@@ -1,4 +1,6 @@
-﻿using DesafioSprint03_Web.Models;
+﻿
+using DesafioSprint03_Web.Models;
+
 namespace DesafioSprint03_Web.Repositories
 {
     public interface IUsuarioRepository
@@ -13,12 +15,12 @@ namespace DesafioSprint03_Web.Repositories
 
         Task<bool> PossuiPedidos(int id);
 
+        Task<int> ContarAdministradores();
+
         Task Adicionar(Usuario usuario);
 
         Task Atualizar(Usuario usuario);
 
         Task Remover(Usuario usuario);
-
-
     }
 }

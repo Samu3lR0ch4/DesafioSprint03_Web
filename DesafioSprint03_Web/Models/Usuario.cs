@@ -19,6 +19,7 @@ namespace DesafioSprint03_Web.Models
 
         public string? Telefone { get; set; }
 
+        public string? FotoPerfil { get; set; }
         public string perfil { get; set; } = "Cliente";
     }
 }

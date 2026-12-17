@@ -14,6 +14,7 @@ namespace DesafioSprint03_Web.Services
     {
         private readonly IUsuarioRepository _usuarioRepository;
         private readonly IConfiguration _configuration;
+
         private readonly PasswordHasher<Usuario> _passwordHasher = new();
 
         public AuthService(
@@ -52,7 +53,6 @@ namespace DesafioSprint03_Web.Services
             await _usuarioRepository.Adicionar(novoUsuario);
         }
 
-
         public async Task RegistrarAdmin(RegistroDTO dto)
         {
             var usuarioExistente =
@@ -81,21 +81,24 @@ namespace DesafioSprint03_Web.Services
             await _usuarioRepository.Adicionar(novoAdmin);
         }
 
-
         public async Task<string> Login(LoginDTO dto)
         {
             var usuario =
                 await _usuarioRepository.BuscarPorNome(dto.Usuario);
 
             if (usuario == null)
-                throw new UnauthorizedAccessException("Usuário não encontrado.");
+                throw new UnauthorizedAccessException(
+                    "Usuário não encontrado.");
 
             var resultadoVerificacao =
                 _passwordHasher.VerifyHashedPassword(
                     usuario, usuario.Senha, dto.Senha);
 
-            if (resultadoVerificacao == PasswordVerificationResult.Failed)
+            if (resultadoVerificacao ==
+                PasswordVerificationResult.Failed)
+            {
                 throw new UnauthorizedAccessException("Senha incorreta.");
+            }
 
             var key = Encoding.ASCII.GetBytes(
                 _configuration["Jwt:Key"]!);
@@ -104,8 +107,12 @@ namespace DesafioSprint03_Web.Services
             {
                 Subject = new ClaimsIdentity(new[]
                 {
-                    new Claim(ClaimTypes.NameIdentifier, usuario.Id.ToString()),
+                    new Claim(
+                        ClaimTypes.NameIdentifier,
+                        usuario.Id.ToString()),
+
                     new Claim(ClaimTypes.Name, usuario.Nome),
+
                     new Claim(ClaimTypes.Role, usuario.perfil)
                 }),
 
@@ -120,6 +127,7 @@ namespace DesafioSprint03_Web.Services
             };
 
             var tokenHandler = new JwtSecurityTokenHandler();
+
             var token = tokenHandler.CreateToken(tokenDescriptor);
 
             return tokenHandler.WriteToken(token);

@@ -12,10 +12,14 @@ namespace DesafioSprint03_Web.Controllers
     public class PedidoController : ControllerBase
     {
         private readonly IPedidoService _pedidoService;
+        private readonly EntregaService _entregaService;
 
-        public PedidoController(IPedidoService pedidoService)
+        public PedidoController(
+            IPedidoService pedidoService,
+            EntregaService entregaService)
         {
             _pedidoService = pedidoService;
+            _entregaService = entregaService;
         }
 
         // LISTAR PEDIDOS
@@ -39,20 +43,61 @@ namespace DesafioSprint03_Web.Controllers
             return Ok(await _pedidoService.ListarPorUsuario(usuarioId));
         }
 
-        // CRIAR PEDIDO
+        // CALCULAR TAXA DE ENTREGA
         [Authorize(Roles = "Cliente,Admin")]
-        [HttpPost]
-        public async Task<IActionResult> Post([FromBody] PedidoDTO pedido)
+        [HttpPost("calcular-entrega")]
+        public async Task<IActionResult> CalcularEntrega(
+            [FromBody] EntregaDTO entrega)
         {
             try
             {
-                var usuarioIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
+                var enderecoCompleto =
+                    $"{entrega.Logradouro}, {entrega.Numero}, " +
+                    $"{entrega.Bairro}, {entrega.CEP}, " +
+                    $"{entrega.Cidade}, {entrega.Estado}, Brasil";
+
+                if (!string.IsNullOrWhiteSpace(entrega.Complemento))
+                {
+                    enderecoCompleto +=
+                        $", {entrega.Complemento}";
+                }
+
+                var resultado =
+                    await _entregaService.CalcularEntrega(
+                        enderecoCompleto
+                    );
+
+                return Ok(resultado);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new
+                {
+                    mensagem = ex.Message
+                });
+            }
+        }
+
+        // CRIAR PEDIDO
+        [Authorize(Roles = "Cliente,Admin")]
+        [HttpPost]
+        public async Task<IActionResult> Post(
+            [FromBody] PedidoDTO pedido)
+        {
+            try
+            {
+                var usuarioIdClaim =
+                    User.FindFirst(ClaimTypes.NameIdentifier);
 
                 if (usuarioIdClaim == null)
                     return Unauthorized();
 
-                if (!int.TryParse(usuarioIdClaim.Value, out int usuarioId))
+                if (!int.TryParse(
+                    usuarioIdClaim.Value,
+                    out int usuarioId))
+                {
                     return Unauthorized();
+                }
 
                 await _pedidoService.Criar(pedido, usuarioId);
 

@@ -1,3 +1,4 @@
+
 using DesafioSprint03_Web.Data;
 using DesafioSprint03_Web.Repositories;
 using DesafioSprint03_Web.Services;
@@ -6,11 +7,12 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Security.Claims;
-using System.Text;
+using System.Text;;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// Controllers configuration
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
@@ -22,11 +24,11 @@ builder.Services.AddControllers()
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// Entity Framework configuration
+// Entity Framework configuration - PostgreSQL
 var connectionString = builder.Configuration.GetConnectionString("Bancodedados");
 
 builder.Services.AddDbContext<AppDbContext>(options =>
-options.UseMySql(connectionString,ServerVersion.AutoDetect(connectionString)));
+    options.UseNpgsql(connectionString));
 
 // Repository configuration
 builder.Services.AddScoped<ILancheRepository, LancheRepository>();
@@ -34,22 +36,27 @@ builder.Services.AddScoped<IPedidoRepository, PedidoRepository>();
 builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
 builder.Services.AddScoped<UsuarioRepository>();
 builder.Services.AddScoped<IItemPedidoRepository, ItemPedidoRepository>();
+builder.Services.AddScoped<IComboRepository, ComboRepository>();
 
 // Services configuration
 builder.Services.AddScoped<ILancheService, LancheService>();
 builder.Services.AddScoped<IPedidoService, PedidoService>();
-builder.Services.AddScoped<IItemPedidoService,ItemPedidoService>();
+builder.Services.AddHttpClient<EntregaService>();
+builder.Services.AddScoped<IItemPedidoService, ItemPedidoService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUsuarioService, UsuarioService>();
+builder.Services.AddScoped<IComboService, ComboService>();
+
+
 
 // JWT configuration
-var key = Encoding.ASCII.GetBytes(builder.Configuration["Jwt:Key"]);
+var key = Encoding.ASCII.GetBytes(builder.Configuration["Jwt:Key"]!);
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
         options.TokenValidationParameters = new TokenValidationParameters
-        {        
+        {
             ValidateIssuer = true,
             ValidateAudience = true,
             ValidateLifetime = true,
@@ -59,11 +66,10 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             IssuerSigningKey = new SymmetricSecurityKey(key),
             RoleClaimType = ClaimTypes.Role,
             NameClaimType = ClaimTypes.Name
-
         };
     });
 
-// Cadeado de conexão com o banco de dados JWT
+// Swagger JWT authentication
 builder.Services.AddSwaggerGen(c =>
 {
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
@@ -90,27 +96,25 @@ builder.Services.AddSwaggerGen(c =>
             new string[] {}
         }
     });
-
 });
 
-
-// Configuração CORS para permitir acesso do Angular
+// CORS configuration
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AngularFrontend", policy =>
     {
         policy
-            .WithOrigins("http://localhost:4200")
+            .WithOrigins("http://localhost:4200",
+                         "https://conenobre.vercel.app"
+            )
             .AllowAnyHeader()
             .AllowAnyMethod();
     });
 });
 
-
-// Builder Compilador
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// HTTP request pipeline
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -120,13 +124,11 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseDefaultFiles();
-
 app.UseStaticFiles();
 
 app.UseCors("AngularFrontend");
 
 app.UseAuthentication();
-
 app.UseAuthorization();
 
 app.MapControllers();

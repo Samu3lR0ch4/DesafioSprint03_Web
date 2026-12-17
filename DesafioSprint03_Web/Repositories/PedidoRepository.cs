@@ -19,8 +19,20 @@ namespace DesafioSprint03_Web.Repositories
         {
             return await _context.Pedidos
                 .Include(p => p.Usuario)
+
+                // PRODUTOS AVULSOS
                 .Include(p => p.ItensPedido)
                 .ThenInclude(i => i.Lanche)
+
+                // COMBOS
+                .Include(p => p.Combos)
+                .ThenInclude(c => c.Combo)
+
+                // PRODUTOS ESCOLHIDOS DENTRO DOS COMBOS
+                .Include(p => p.Combos)
+                .ThenInclude(c => c.Itens)
+                .ThenInclude(i => i.Lanche)
+
                 .ToListAsync();
         }
 
@@ -29,8 +41,20 @@ namespace DesafioSprint03_Web.Repositories
         {
             return await _context.Pedidos
                 .Where(p => p.usuarioId == usuarioId)
+
+                // PRODUTOS AVULSOS
                 .Include(p => p.ItensPedido)
                 .ThenInclude(i => i.Lanche)
+
+                // COMBOS
+                .Include(p => p.Combos)
+                .ThenInclude(c => c.Combo)
+
+                // PRODUTOS ESCOLHIDOS DENTRO DOS COMBOS
+                .Include(p => p.Combos)
+                .ThenInclude(c => c.Itens)
+                .ThenInclude(i => i.Lanche)
+
                 .ToListAsync();
         }
 
@@ -48,13 +72,12 @@ namespace DesafioSprint03_Web.Repositories
             await _context.SaveChangesAsync();
         }
 
-        //EXCLUIR PEDIDO
+        // EXCLUIR PEDIDO
         public async Task Excluir(Pedido pedido)
         {
             _context.Pedidos.Remove(pedido);
             await _context.SaveChangesAsync();
         }
-
 
         // ATUALIZAR PEDIDO
         public async Task Atualizar(Pedido pedido)
