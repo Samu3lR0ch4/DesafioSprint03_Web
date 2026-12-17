@@ -7,8 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Security.Claims;
-using System.Text;;
-
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -46,8 +45,6 @@ builder.Services.AddScoped<IItemPedidoService, ItemPedidoService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUsuarioService, UsuarioService>();
 builder.Services.AddScoped<IComboService, ComboService>();
-
-
 
 // JWT configuration
 var key = Encoding.ASCII.GetBytes(builder.Configuration["Jwt:Key"]!);
@@ -104,8 +101,9 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AngularFrontend", policy =>
     {
         policy
-            .WithOrigins("http://localhost:4200",
-                         "https://conenobre.vercel.app"
+            .WithOrigins(
+                "http://localhost:4200",
+                "https://conenobre.vercel.app"
             )
             .AllowAnyHeader()
             .AllowAnyMethod();
@@ -115,13 +113,13 @@ builder.Services.AddCors(options =>
 var app = builder.Build();
 
 // HTTP request pipeline
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
 
-app.UseHttpsRedirection();
+// Swagger enabled in production and development
+app.UseSwagger();
+app.UseSwaggerUI();
+
+// Render manages external HTTPS.
+// No internal HTTPS redirection is necessary.
 
 app.UseDefaultFiles();
 app.UseStaticFiles();
