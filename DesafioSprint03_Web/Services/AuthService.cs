@@ -194,8 +194,10 @@ namespace DesafioSprint03_Web.Services
                     "Redefinição de senha - Cone Nobre",
                     mensagem);
             }
-            catch
+            catch (Exception ex)
             {
+                Console.WriteLine($"ERRO SMTP: {ex}");
+
                 usuario.TokenRedefinicaoSenhaHash = null;
                 usuario.TokenRedefinicaoSenhaExpiraEmUtc = null;
 
