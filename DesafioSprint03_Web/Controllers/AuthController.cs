@@ -104,8 +104,11 @@ namespace DesafioSprint03_Web.Controllers
                     mensagem = "Se o e-mail estiver cadastrado, você receberá um link para redefinir sua senha."
                 });
             }
-            catch
+            catch (Exception ex)
             {
+                Console.WriteLine(
+                    $"ERRO NO CONTROLLER DE RECUPERACAO: {ex}");
+
                 return StatusCode(500, new
                 {
                     mensagem = "Não foi possível enviar o e-mail de recuperação."
