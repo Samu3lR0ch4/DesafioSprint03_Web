@@ -20,7 +20,6 @@ namespace DesafioSprint03_Web.Controllers
             _configuration = configuration;
         }
 
-        // CADASTRO DE CLIENTES
         [HttpPost("registrar")]
         public async Task<IActionResult> Registrar(
             [FromBody] RegistroDTO dto)
@@ -40,7 +39,6 @@ namespace DesafioSprint03_Web.Controllers
             }
         }
 
-        // LOGIN DE CLIENTES E ADMINISTRADORES
         [HttpPost("login")]
         public async Task<IActionResult> Login(
             [FromBody] LoginDTO dto)
@@ -65,7 +63,6 @@ namespace DesafioSprint03_Web.Controllers
             }
         }
 
-        // CADASTRO DE ADMINISTRADORES
         [HttpPost("registrar-admin")]
         public async Task<IActionResult> RegistrarAdmin(
             [FromBody] RegistroDTO dto,
@@ -91,6 +88,50 @@ namespace DesafioSprint03_Web.Controllers
             catch (Exception ex)
             {
                 return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpPost("solicitar-recuperacao")]
+        public async Task<IActionResult> SolicitarRecuperacao(
+            [FromBody] SolicitarRecuperacaoSenhaDTO dto)
+        {
+            try
+            {
+                await _authService.SolicitarRecuperacaoSenha(dto);
+
+                return Ok(new
+                {
+                    mensagem = "Se o e-mail estiver cadastrado, você receberá um link para redefinir sua senha."
+                });
+            }
+            catch
+            {
+                return StatusCode(500, new
+                {
+                    mensagem = "Não foi possível enviar o e-mail de recuperação."
+                });
+            }
+        }
+
+        [HttpPost("redefinir-senha")]
+        public async Task<IActionResult> RedefinirSenha(
+            [FromBody] RedefinirSenhaDTO dto)
+        {
+            try
+            {
+                await _authService.RedefinirSenha(dto);
+
+                return Ok(new
+                {
+                    mensagem = "Senha redefinida com sucesso!"
+                });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new
+                {
+                    mensagem = ex.Message
+                });
             }
         }
     }

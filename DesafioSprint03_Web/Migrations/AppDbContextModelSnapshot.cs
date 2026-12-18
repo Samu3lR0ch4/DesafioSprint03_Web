@@ -300,6 +300,12 @@ namespace DesafioSprint03_Web.Migrations
                     b.Property<string>("Telefone")
                         .HasColumnType("text");
 
+                    b.Property<DateTime?>("TokenRedefinicaoSenhaExpiraEmUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("TokenRedefinicaoSenhaHash")
+                        .HasColumnType("text");
+
                     b.Property<string>("perfil")
                         .IsRequired()
                         .HasColumnType("text");
