@@ -1,5 +1,4 @@
-﻿
-using DesafioSprint03_Web.Models;
+﻿using DesafioSprint03_Web.Models;
 
 namespace DesafioSprint03_Web.Repositories
 {
@@ -22,7 +21,5 @@ namespace DesafioSprint03_Web.Repositories
         Task Atualizar(Usuario usuario);
 
         Task Remover(Usuario usuario);
-
-        Task<Usuario?> BuscarPorTokenRedefinicaoSenha(string tokenHash);
     }
 }

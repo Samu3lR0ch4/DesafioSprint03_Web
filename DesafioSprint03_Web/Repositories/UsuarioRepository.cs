@@ -68,12 +68,5 @@ namespace DesafioSprint03_Web.Repositories
             _context.Usuarios.Remove(usuario);
             await _context.SaveChangesAsync();
         }
-
-        public async Task<Usuario?> BuscarPorTokenRedefinicaoSenha(string tokenHash)
-        {
-            return await _context.Usuarios
-                .FirstOrDefaultAsync(u =>
-                    u.TokenRedefinicaoSenhaHash == tokenHash);
-        }
     }
 }

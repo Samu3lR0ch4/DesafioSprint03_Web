@@ -1,5 +1,4 @@
-﻿
-using DesafioSprint03_Web.DTOs;
+﻿using DesafioSprint03_Web.DTOs;
 using DesafioSprint03_Web.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -88,53 +87,6 @@ namespace DesafioSprint03_Web.Controllers
             catch (Exception ex)
             {
                 return BadRequest(ex.Message);
-            }
-        }
-
-        [HttpPost("solicitar-recuperacao")]
-        public async Task<IActionResult> SolicitarRecuperacao(
-            [FromBody] SolicitarRecuperacaoSenhaDTO dto)
-        {
-            try
-            {
-                await _authService.SolicitarRecuperacaoSenha(dto);
-
-                return Ok(new
-                {
-                    mensagem = "Se o e-mail estiver cadastrado, você receberá um link para redefinir sua senha."
-                });
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(
-                    $"ERRO NO CONTROLLER DE RECUPERACAO: {ex}");
-
-                return StatusCode(500, new
-                {
-                    mensagem = "Não foi possível enviar o e-mail de recuperação."
-                });
-            }
-        }
-
-        [HttpPost("redefinir-senha")]
-        public async Task<IActionResult> RedefinirSenha(
-            [FromBody] RedefinirSenhaDTO dto)
-        {
-            try
-            {
-                await _authService.RedefinirSenha(dto);
-
-                return Ok(new
-                {
-                    mensagem = "Senha redefinida com sucesso!"
-                });
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(new
-                {
-                    mensagem = ex.Message
-                });
             }
         }
     }

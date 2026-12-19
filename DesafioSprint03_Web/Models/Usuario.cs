@@ -1,5 +1,4 @@
-﻿
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace DesafioSprint03_Web.Models
 {
@@ -22,9 +21,5 @@ namespace DesafioSprint03_Web.Models
         public string? FotoPerfil { get; set; }
 
         public string perfil { get; set; } = "Cliente";
-
-        public string? TokenRedefinicaoSenhaHash { get; set; }
-
-        public DateTime? TokenRedefinicaoSenhaExpiraEmUtc { get; set; }
     }
 }
