@@ -10,5 +10,9 @@ namespace DesafioSprint03_Web.Services
         Task<string> Login(LoginDTO dto);
 
         Task RegistrarAdmin(RegistroDTO dto);
+
+        Task SolicitarRecuperacaoSenha(SolicitarRecuperacaoSenhaDTO dto);
+
+        Task RedefinirSenha(RedefinirSenhaDTO dto);
     }
 }

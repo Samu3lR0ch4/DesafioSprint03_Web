@@ -43,6 +43,7 @@ builder.Services.AddScoped<IPedidoService, PedidoService>();
 builder.Services.AddHttpClient<EntregaService>();
 builder.Services.AddScoped<IItemPedidoService, ItemPedidoService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddHttpClient<IEmailService, EmailService>();
 builder.Services.AddScoped<IUsuarioService, UsuarioService>();
 builder.Services.AddScoped<IComboService, ComboService>();
 

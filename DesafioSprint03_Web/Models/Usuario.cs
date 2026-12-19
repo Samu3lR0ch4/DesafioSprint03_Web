@@ -21,5 +21,7 @@ namespace DesafioSprint03_Web.Models
         public string? FotoPerfil { get; set; }
 
         public string perfil { get; set; } = "Cliente";
+        public DateTime DataCadastro { get; set; } = DateTime.UtcNow;
+
     }
 }

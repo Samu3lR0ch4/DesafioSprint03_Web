@@ -41,7 +41,6 @@ namespace DesafioSprint03_Web.Controllers
             }
         }
 
-
         // EDITAR O PRÓPRIO PERFIL
         [Authorize]
         [HttpPut("meu-perfil")]
@@ -70,10 +69,11 @@ namespace DesafioSprint03_Web.Controllers
             }
         }
 
+        // ALTERAR FOTO DE PERFIL
         [Authorize]
         [HttpPut("minha-foto")]
         public async Task<IActionResult> AtualizarMinhaFoto(
-    UsuarioFotoPerfilDTO dto)
+            UsuarioFotoPerfilDTO dto)
         {
             try
             {
@@ -105,7 +105,7 @@ namespace DesafioSprint03_Web.Controllers
             return Ok(await _usuarioService.ListarTodos());
         }
 
-        // CADASTRAR CLIENTE - USUÁRIO AUTENTICADO
+        // CADASTRAR CLIENTE - SOMENTE ADMIN
         [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> Post(UsuarioDTO usuario)
@@ -125,6 +125,30 @@ namespace DesafioSprint03_Web.Controllers
             {
                 return StatusCode(500,
                     "Erro interno ao cadastrar usuário.");
+            }
+        }
+
+        // CADASTRAR ADMINISTRADOR - SOMENTE ADMIN
+        [Authorize(Roles = "Admin")]
+        [HttpPost("cadastrar-admin")]
+        public async Task<IActionResult> CadastrarAdministrador(
+            UsuarioDTO usuario)
+        {
+            try
+            {
+                await _usuarioService.CriarAdministrador(usuario);
+
+                return StatusCode(201,
+                    "Administrador cadastrado com sucesso!");
+            }
+            catch (InvalidOperationException ex)
+            {
+                return Conflict(ex.Message);
+            }
+            catch (Exception)
+            {
+                return StatusCode(500,
+                    "Erro interno ao cadastrar administrador.");
             }
         }
 

@@ -9,6 +9,8 @@ namespace DesafioSprint03_Web.Services
 
         Task Criar(UsuarioDTO dto);
 
+        Task CriarAdministrador(UsuarioDTO dto);
+
         Task Atualizar(
             int id,
             UsuarioAtualizarDTO dto,

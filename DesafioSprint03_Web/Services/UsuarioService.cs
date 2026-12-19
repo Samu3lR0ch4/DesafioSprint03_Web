@@ -16,9 +16,6 @@ namespace DesafioSprint03_Web.Services
             _repo = repo;
         }
 
-
-
-
         // BUSCAR O PRÓPRIO PERFIL
         public async Task<UsuarioResponseDTO> BuscarMeuPerfil(int usuarioId)
         {
@@ -34,7 +31,8 @@ namespace DesafioSprint03_Web.Services
                 Email = usuario.Email,
                 Telefone = usuario.Telefone,
                 perfil = usuario.perfil,
-                FotoPerfil = usuario.FotoPerfil
+                FotoPerfil = usuario.FotoPerfil,
+                DataCadastro = usuario.DataCadastro
             };
         }
 
@@ -132,11 +130,12 @@ namespace DesafioSprint03_Web.Services
                     Email = u.Email,
                     Telefone = u.Telefone,
                     perfil = u.perfil,
-                    FotoPerfil = u.FotoPerfil
+                    FotoPerfil = u.FotoPerfil,
+                    DataCadastro = u.DataCadastro
                 });
         }
 
-        // CRIAR USUÁRIO
+        // CRIAR USUÁRIO - CLIENTE
         public async Task Criar(UsuarioDTO dto)
         {
             if (await _repo.BuscarPorNome(dto.Nome) != null)
@@ -153,6 +152,31 @@ namespace DesafioSprint03_Web.Services
                 Email = dto.Email,
                 Telefone = dto.Telefone,
                 perfil = "Cliente"
+            };
+
+            usuario.Senha = _hasher.HashPassword(
+                usuario, dto.Senha);
+
+            await _repo.Adicionar(usuario);
+        }
+
+        // CRIAR ADMINISTRADOR
+        public async Task CriarAdministrador(UsuarioDTO dto)
+        {
+            if (await _repo.BuscarPorNome(dto.Nome) != null)
+                throw new InvalidOperationException(
+                    "Já existe um usuário com esse nome.");
+
+            if (await _repo.BuscarPorEmail(dto.Email) != null)
+                throw new InvalidOperationException(
+                    "Já existe um usuário com esse e-mail.");
+
+            var usuario = new Usuario
+            {
+                Nome = dto.Nome,
+                Email = dto.Email,
+                Telefone = dto.Telefone,
+                perfil = "Admin"
             };
 
             usuario.Senha = _hasher.HashPassword(

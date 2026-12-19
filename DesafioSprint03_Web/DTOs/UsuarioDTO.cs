@@ -23,7 +23,7 @@ namespace DesafioSprint03_Web.DTOs
     public class UsuarioResponseDTO
     {
         public int Id { get; set; }
-
+        public DateTime DataCadastro { get; set; }
         public string Nome { get; set; } = string.Empty;
 
         public string Email { get; set; } = string.Empty;
@@ -33,6 +33,7 @@ namespace DesafioSprint03_Web.DTOs
         public string perfil { get; set; } = string.Empty;
 
         public string FotoPerfil { get; set; } = "cone1";
+
     }
 
     // ATUALIZAÇÃO ADMINISTRATIVA

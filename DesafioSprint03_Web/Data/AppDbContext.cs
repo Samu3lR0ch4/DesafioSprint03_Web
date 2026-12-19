@@ -24,6 +24,9 @@ namespace DesafioSprint03_Web.Data
         public DbSet<PedidoCombo> PedidoCombos { get; set; }
         public DbSet<PedidoComboItem> PedidoComboItens { get; set; }
 
+        // RECUPERAÇÃO DE SENHA
+        public DbSet<RecuperacaoSenha> RecuperacoesSenha { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -83,6 +86,18 @@ namespace DesafioSprint03_Web.Data
                 .WithMany()
                 .HasForeignKey(pci => pci.LancheId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            // RELACIONAMENTO RECUPERAÇÃO DE SENHA E USUÁRIO
+            modelBuilder.Entity<RecuperacaoSenha>()
+                .HasOne(r => r.Usuario)
+                .WithMany()
+                .HasForeignKey(r => r.UsuarioId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // ÍNDICE ÚNICO DO TOKEN HASH
+            modelBuilder.Entity<RecuperacaoSenha>()
+                .HasIndex(r => r.TokenHash)
+                .IsUnique();
 
             // PRECISÃO DOS VALORES MONETÁRIOS
             modelBuilder.Entity<Lanche>()

@@ -273,6 +273,41 @@ namespace DesafioSprint03_Web.Migrations
                     b.ToTable("PedidoComboItens");
                 });
 
+            modelBuilder.Entity("DesafioSprint03_Web.Models.RecuperacaoSenha", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DataCriacao")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("ExpiraEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<bool>("Usado")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique();
+
+                    b.HasIndex("UsuarioId");
+
+                    b.ToTable("RecuperacoesSenha");
+                });
+
             modelBuilder.Entity("DesafioSprint03_Web.Models.Usuario", b =>
                 {
                     b.Property<int>("Id")
@@ -280,6 +315,9 @@ namespace DesafioSprint03_Web.Migrations
                         .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DataCadastro")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -386,6 +424,17 @@ namespace DesafioSprint03_Web.Migrations
                     b.Navigation("Lanche");
 
                     b.Navigation("PedidoCombo");
+                });
+
+            modelBuilder.Entity("DesafioSprint03_Web.Models.RecuperacaoSenha", b =>
+                {
+                    b.HasOne("DesafioSprint03_Web.Models.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Usuario");
                 });
 
             modelBuilder.Entity("DesafioSprint03_Web.Models.Combo", b =>
