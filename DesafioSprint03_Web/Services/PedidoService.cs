@@ -462,7 +462,8 @@ namespace DesafioSprint03_Web.Services
                 "Pendente",
                 "Em preparo",
                 "Saiu para entrega",
-                "Entregue"
+                "Entregue",
+                "Finalizado"
             };
 
             if (string.IsNullOrWhiteSpace(status) ||
@@ -478,9 +479,26 @@ namespace DesafioSprint03_Web.Services
             if (pedido == null)
                 throw new Exception("Pedido não encontrado.");
 
-            pedido.Status = statusPermitidos.First(
+            // PEDIDOS FINALIZADOS NÃO PODEM SER ALTERADOS
+            if (pedido.Status == "Finalizado")
+                throw new Exception(
+                    "Este pedido já foi finalizado e não pode ter seu status alterado."
+                );
+
+            var novoStatus = statusPermitidos.First(
                 s => s.Equals(status, StringComparison.OrdinalIgnoreCase)
             );
+
+            // SÓ PERMITE FINALIZAR PEDIDOS ENTREGUES
+            if (novoStatus == "Finalizado" &&
+                pedido.Status != "Entregue")
+            {
+                throw new Exception(
+                    "Somente pedidos entregues podem ser finalizados."
+                );
+            }
+
+            pedido.Status = novoStatus;
 
             await _pedidoRepository.Atualizar(pedido);
         }
