@@ -46,13 +46,9 @@ namespace DesafioSprint03_Web.Services
             if (usuario == null)
                 throw new KeyNotFoundException("Usuário não encontrado.");
 
-            var usuarioNome = await _repo.BuscarPorNome(dto.Nome);
+            var emailNormalizado = dto.Email.Trim().ToLower();
 
-            if (usuarioNome != null && usuarioNome.Id != usuarioId)
-                throw new InvalidOperationException(
-                    "Este nome já está sendo utilizado.");
-
-            var usuarioEmail = await _repo.BuscarPorEmail(dto.Email);
+            var usuarioEmail = await _repo.BuscarPorEmail(emailNormalizado);
 
             if (usuarioEmail != null && usuarioEmail.Id != usuarioId)
                 throw new InvalidOperationException(
@@ -86,10 +82,11 @@ namespace DesafioSprint03_Web.Services
                 );
             }
 
-            usuario.Nome = dto.Nome;
-            usuario.Email = dto.Email;
-            usuario.Telefone = dto.Telefone;
+            usuario.Nome = dto.Nome.Trim();
+            usuario.Email = emailNormalizado;
+            usuario.Telefone = dto.Telefone?.Trim();
 
+            // O perfil Cliente/Admin não é alterado.
             await _repo.Atualizar(usuario);
         }
 
@@ -103,18 +100,27 @@ namespace DesafioSprint03_Web.Services
             if (usuario == null)
                 throw new KeyNotFoundException("Usuário não encontrado.");
 
+            var foto = dto.FotoPerfil?.Trim().ToLower();
+
             var fotosPermitidas = new[]
             {
                 "cone1",
                 "cone2",
                 "cone3",
-                "cone4"
+                "cone4",
+                "admin1",
+                "admin2",
+                "admin4"
             };
 
-            if (!fotosPermitidas.Contains(dto.FotoPerfil))
-                throw new InvalidOperationException("Foto de perfil inválida.");
+            if (string.IsNullOrWhiteSpace(foto) ||
+                !fotosPermitidas.Contains(foto))
+            {
+                throw new InvalidOperationException(
+                    "Foto de perfil inválida.");
+            }
 
-            usuario.FotoPerfil = dto.FotoPerfil;
+            usuario.FotoPerfil = foto;
 
             await _repo.Atualizar(usuario);
         }
@@ -138,19 +144,17 @@ namespace DesafioSprint03_Web.Services
         // CRIAR USUÁRIO - CLIENTE
         public async Task Criar(UsuarioDTO dto)
         {
-            if (await _repo.BuscarPorNome(dto.Nome) != null)
-                throw new InvalidOperationException(
-                    "Já existe um usuário com esse nome.");
+            var emailNormalizado = dto.Email.Trim().ToLower();
 
-            if (await _repo.BuscarPorEmail(dto.Email) != null)
+            if (await _repo.BuscarPorEmail(emailNormalizado) != null)
                 throw new InvalidOperationException(
                     "Já existe um usuário com esse e-mail.");
 
             var usuario = new Usuario
             {
-                Nome = dto.Nome,
-                Email = dto.Email,
-                Telefone = dto.Telefone,
+                Nome = dto.Nome.Trim(),
+                Email = emailNormalizado,
+                Telefone = dto.Telefone?.Trim(),
                 perfil = "Cliente"
             };
 
@@ -163,19 +167,17 @@ namespace DesafioSprint03_Web.Services
         // CRIAR ADMINISTRADOR
         public async Task CriarAdministrador(UsuarioDTO dto)
         {
-            if (await _repo.BuscarPorNome(dto.Nome) != null)
-                throw new InvalidOperationException(
-                    "Já existe um usuário com esse nome.");
+            var emailNormalizado = dto.Email.Trim().ToLower();
 
-            if (await _repo.BuscarPorEmail(dto.Email) != null)
+            if (await _repo.BuscarPorEmail(emailNormalizado) != null)
                 throw new InvalidOperationException(
                     "Já existe um usuário com esse e-mail.");
 
             var usuario = new Usuario
             {
-                Nome = dto.Nome,
-                Email = dto.Email,
-                Telefone = dto.Telefone,
+                Nome = dto.Nome.Trim(),
+                Email = emailNormalizado,
+                Telefone = dto.Telefone?.Trim(),
                 perfil = "Admin"
             };
 
@@ -214,21 +216,17 @@ namespace DesafioSprint03_Web.Services
                         "O sistema precisa ter pelo menos um administrador.");
             }
 
-            var usuarioNome = await _repo.BuscarPorNome(dto.Nome);
+            var emailNormalizado = dto.Email.Trim().ToLower();
 
-            if (usuarioNome != null && usuarioNome.Id != id)
-                throw new InvalidOperationException(
-                    "Já existe outro usuário com esse nome.");
-
-            var usuarioEmail = await _repo.BuscarPorEmail(dto.Email);
+            var usuarioEmail = await _repo.BuscarPorEmail(emailNormalizado);
 
             if (usuarioEmail != null && usuarioEmail.Id != id)
                 throw new InvalidOperationException(
                     "Já existe outro usuário com esse e-mail.");
 
-            usuario.Nome = dto.Nome;
-            usuario.Email = dto.Email;
-            usuario.Telefone = dto.Telefone;
+            usuario.Nome = dto.Nome.Trim();
+            usuario.Email = emailNormalizado;
+            usuario.Telefone = dto.Telefone?.Trim();
             usuario.perfil = dto.perfil;
 
             if (!string.IsNullOrWhiteSpace(dto.Senha))
