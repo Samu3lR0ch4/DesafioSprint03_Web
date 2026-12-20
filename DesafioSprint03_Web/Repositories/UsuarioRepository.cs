@@ -28,8 +28,11 @@ namespace DesafioSprint03_Web.Repositories
 
         public async Task<Usuario?> BuscarPorEmail(string email)
         {
+            var emailNormalizado = email.Trim().ToLower();
+
             return await _context.Usuarios
-                .FirstOrDefaultAsync(u => u.Email == email);
+                .FirstOrDefaultAsync(
+                    u => u.Email.ToLower() == emailNormalizado);
         }
 
         public async Task<IEnumerable<Usuario>> ListarTodos()

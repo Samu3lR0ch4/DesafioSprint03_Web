@@ -36,22 +36,18 @@ namespace DesafioSprint03_Web.Services
 
         public async Task Registrar(RegistroDTO dto)
         {
-            var usuarioExistente =
-                await _usuarioRepository.BuscarPorNome(dto.Usuario);
-
-            if (usuarioExistente != null)
-                throw new Exception("Usuário já existe.");
+            var email = dto.Email.Trim().ToLowerInvariant();
 
             var emailExistente =
-                await _usuarioRepository.BuscarPorEmail(dto.Email);
+                await _usuarioRepository.BuscarPorEmail(email);
 
             if (emailExistente != null)
                 throw new Exception("E-mail já cadastrado.");
 
             var novoUsuario = new Usuario
             {
-                Nome = dto.Usuario,
-                Email = dto.Email,
+                Nome = dto.Usuario.Trim(),
+                Email = email,
                 Telefone = dto.Telefone,
                 perfil = "Cliente"
             };
@@ -64,22 +60,18 @@ namespace DesafioSprint03_Web.Services
 
         public async Task RegistrarAdmin(RegistroDTO dto)
         {
-            var usuarioExistente =
-                await _usuarioRepository.BuscarPorNome(dto.Usuario);
-
-            if (usuarioExistente != null)
-                throw new Exception("Usuário já existe.");
+            var email = dto.Email.Trim().ToLowerInvariant();
 
             var emailExistente =
-                await _usuarioRepository.BuscarPorEmail(dto.Email);
+                await _usuarioRepository.BuscarPorEmail(email);
 
             if (emailExistente != null)
                 throw new Exception("E-mail já cadastrado.");
 
             var novoAdmin = new Usuario
             {
-                Nome = dto.Usuario,
-                Email = dto.Email,
+                Nome = dto.Usuario.Trim(),
+                Email = email,
                 Telefone = dto.Telefone,
                 perfil = "Admin"
             };
@@ -92,12 +84,14 @@ namespace DesafioSprint03_Web.Services
 
         public async Task<string> Login(LoginDTO dto)
         {
+            var email = dto.Email.Trim().ToLowerInvariant();
+
             var usuario =
-                await _usuarioRepository.BuscarPorNome(dto.Usuario);
+                await _usuarioRepository.BuscarPorEmail(email);
 
             if (usuario == null)
                 throw new UnauthorizedAccessException(
-                    "Usuário não encontrado.");
+                    "E-mail ou senha incorretos.");
 
             var resultadoVerificacao =
                 _passwordHasher.VerifyHashedPassword(
@@ -106,7 +100,8 @@ namespace DesafioSprint03_Web.Services
             if (resultadoVerificacao ==
                 PasswordVerificationResult.Failed)
             {
-                throw new UnauthorizedAccessException("Senha incorreta.");
+                throw new UnauthorizedAccessException(
+                    "E-mail ou senha incorretos.");
             }
 
             var key = Encoding.ASCII.GetBytes(
@@ -142,13 +137,12 @@ namespace DesafioSprint03_Web.Services
             return tokenHandler.WriteToken(token);
         }
 
-        // SOLICITAR RECUPERAÇÃO DE SENHA
         public async Task SolicitarRecuperacaoSenha(
             SolicitarRecuperacaoSenhaDTO dto)
         {
-            var usuario = await _usuarioRepository.BuscarPorEmail(dto.Email);
+            var usuario = await _usuarioRepository.BuscarPorEmail(
+                dto.Email.Trim().ToLowerInvariant());
 
-            // Não revela se o e-mail está cadastrado.
             if (usuario == null)
                 return;
 
@@ -157,14 +151,12 @@ namespace DesafioSprint03_Web.Services
             if (string.IsNullOrWhiteSpace(frontendUrl))
                 throw new Exception("A URL do site não foi configurada.");
 
-            // Remove solicitações anteriores do usuário.
             var recuperacoesAntigas = await _context.RecuperacoesSenha
                 .Where(r => r.UsuarioId == usuario.Id && !r.Usado)
                 .ToListAsync();
 
             _context.RecuperacoesSenha.RemoveRange(recuperacoesAntigas);
 
-            // Gera token seguro.
             var bytesToken = RandomNumberGenerator.GetBytes(32);
 
             var token = Convert.ToBase64String(bytesToken)
@@ -172,7 +164,6 @@ namespace DesafioSprint03_Web.Services
                 .Replace("/", "_")
                 .Replace("=", "");
 
-            // Armazena somente o hash do token.
             var tokenHash = Convert.ToHexString(
                 SHA256.HashData(Encoding.UTF8.GetBytes(token)));
 
@@ -196,7 +187,6 @@ namespace DesafioSprint03_Web.Services
                 link);
         }
 
-        // REDEFINIR SENHA
         public async Task RedefinirSenha(RedefinirSenhaDTO dto)
         {
             var tokenHash = Convert.ToHexString(

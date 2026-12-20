@@ -50,7 +50,7 @@ namespace DesafioSprint03_Web.Controllers
                 return Ok(new
                 {
                     token,
-                    usuario = dto.Usuario
+                    email = dto.Email.Trim()
                 });
             }
             catch (UnauthorizedAccessException ex)
@@ -91,7 +91,6 @@ namespace DesafioSprint03_Web.Controllers
             }
         }
 
-        // SOLICITAR RECUPERAÇÃO DE SENHA
         [HttpPost("solicitar-recuperacao")]
         public async Task<IActionResult> SolicitarRecuperacao(
             [FromBody] SolicitarRecuperacaoSenhaDTO dto)
@@ -114,7 +113,6 @@ namespace DesafioSprint03_Web.Controllers
             }
         }
 
-        // REDEFINIR SENHA
         [HttpPost("redefinir-senha")]
         public async Task<IActionResult> RedefinirSenha(
             [FromBody] RedefinirSenhaDTO dto)
