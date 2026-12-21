@@ -15,7 +15,7 @@ namespace DesafioSprint03_Web.Models
 
         public decimal PrecoUnitario { get; set; }
 
-        // Produtos escolhidos para compor o combo.
+     
         public ICollection<PedidoComboItem> Itens { get; set; }
             = new List<PedidoComboItem>();
     }

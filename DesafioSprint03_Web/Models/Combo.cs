@@ -9,12 +9,12 @@ namespace DesafioSprint03_Web.Models
 
         public string Descricao { get; set; } = string.Empty;
 
-        // Preenchido quando o combo tem preço fixo.
+      
         public decimal? PrecoFixo { get; set; }
 
-        // Desconto aplicado quando o preço é dinâmico.
+        
         public decimal Desconto { get; set; }
-
+        public string? ImagemUrl { get; set; }
         public bool Disponivel { get; set; } = true;
 
         public ICollection<ComboItem> Itens { get; set; }

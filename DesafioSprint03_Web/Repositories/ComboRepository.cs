@@ -14,7 +14,7 @@ namespace DesafioSprint03_Web.Repositories
             _context = context;
         }
 
-        // LISTAR TODOS OS COMBOS
+      
         public async Task<IEnumerable<Combo>> ListarTodos()
         {
             return await _context.Combos
@@ -23,7 +23,7 @@ namespace DesafioSprint03_Web.Repositories
                 .ToListAsync();
         }
 
-        // BUSCAR COMBO POR ID
+  
         public async Task<Combo?> BuscarPorId(int id)
         {
             return await _context.Combos
@@ -31,20 +31,20 @@ namespace DesafioSprint03_Web.Repositories
                 .FirstOrDefaultAsync(c => c.Id == id);
         }
 
-        // ADICIONAR COMBO
+      
         public async Task Adicionar(Combo combo)
         {
             await _context.Combos.AddAsync(combo);
             await _context.SaveChangesAsync();
         }
 
-        // ATUALIZAR COMBO
+       
         public async Task Atualizar(Combo combo)
         {
             await _context.SaveChangesAsync();
         }
 
-        // EXCLUIR COMBO
+       
         public async Task Excluir(Combo combo)
         {
             _context.Combos.Remove(combo);

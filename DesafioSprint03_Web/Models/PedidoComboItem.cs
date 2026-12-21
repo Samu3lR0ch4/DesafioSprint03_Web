@@ -11,10 +11,9 @@ namespace DesafioSprint03_Web.Models
         public int LancheId { get; set; }
         public Lanche? Lanche { get; set; }
 
-        // Quantidade do produto escolhido.
+     
         public int Quantidade { get; set; }
 
-        // Preço unitário registrado no momento da compra.
         public decimal PrecoUnitario { get; set; }
     }
 }

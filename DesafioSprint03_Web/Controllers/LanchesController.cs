@@ -17,17 +17,17 @@ namespace DesafioSprint03_Web.Controllers
             _service = service;
         }
 
-        // LISTAR PRODUTOS - ACESSO PÚBLICO
+      
         [HttpGet]
         public async Task<IActionResult> Get()
         {
             return Ok(await _service.ListarTodos());
         }
 
-        // CADASTRAR PRODUTO - SOMENTE ADMIN
+       
         [Authorize(Roles = "Admin")]
         [HttpPost]
-        public async Task<IActionResult> Post(LancheDTO lancheDTO)
+        public async Task<IActionResult> Post([FromForm] LancheDTO lancheDTO)
         {
             try
             {
@@ -41,10 +41,12 @@ namespace DesafioSprint03_Web.Controllers
             }
         }
 
-        // ATUALIZAR PRODUTO - SOMENTE ADMIN
+      
         [Authorize(Roles = "Admin")]
         [HttpPut("{id}")]
-        public async Task<IActionResult> Put(int id, LancheDTO lancheDTO)
+        public async Task<IActionResult> Put(
+            int id,
+            [FromForm] LancheDTO lancheDTO)
         {
             try
             {
@@ -58,7 +60,7 @@ namespace DesafioSprint03_Web.Controllers
             }
         }
 
-        // EXCLUIR PRODUTO - SOMENTE ADMIN
+     
         [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)

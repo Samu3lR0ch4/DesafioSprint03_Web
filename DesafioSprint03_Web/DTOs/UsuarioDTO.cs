@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace DesafioSprint03_Web.DTOs
 {
-    // CADASTRO DE USUÁRIO
+
     public class UsuarioDTO
     {
         [Required, MaxLength(255)]
@@ -19,7 +19,6 @@ namespace DesafioSprint03_Web.DTOs
         public string Telefone { get; set; } = string.Empty;
     }
 
-    // RESPOSTA COM DADOS DO USUÁRIO
     public class UsuarioResponseDTO
     {
         public int Id { get; set; }
@@ -36,7 +35,6 @@ namespace DesafioSprint03_Web.DTOs
 
     }
 
-    // ATUALIZAÇÃO ADMINISTRATIVA
     public class UsuarioAtualizarDTO
     {
         [Required, MaxLength(255)]

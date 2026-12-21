@@ -15,7 +15,7 @@ namespace DesafioSprint03_Web.DTOs
 
         public string? Telefone { get; set; }
 
-        // Necessários somente quando o usuário quiser trocar a senha.
+  
         public string? SenhaAtual { get; set; }
 
         [MinLength(6)]

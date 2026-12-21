@@ -18,7 +18,7 @@ namespace DesafioSprint03_Web.Controllers
             _usuarioService = usuarioService;
         }
 
-        // BUSCAR O PRÓPRIO PERFIL
+     
         [Authorize]
         [HttpGet("meu-perfil")]
         public async Task<IActionResult> BuscarMeuPerfil()
@@ -41,7 +41,6 @@ namespace DesafioSprint03_Web.Controllers
             }
         }
 
-        // EDITAR O PRÓPRIO PERFIL
         [Authorize]
         [HttpPut("meu-perfil")]
         public async Task<IActionResult> AtualizarMeuPerfil(
@@ -69,7 +68,7 @@ namespace DesafioSprint03_Web.Controllers
             }
         }
 
-        // ALTERAR FOTO DE PERFIL
+       
         [Authorize]
         [HttpPut("minha-foto")]
         public async Task<IActionResult> AtualizarMinhaFoto(
@@ -97,7 +96,7 @@ namespace DesafioSprint03_Web.Controllers
             }
         }
 
-        // LISTAR USUÁRIOS - SOMENTE ADMIN
+       
         [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<IActionResult> Get()
@@ -105,7 +104,7 @@ namespace DesafioSprint03_Web.Controllers
             return Ok(await _usuarioService.ListarTodos());
         }
 
-        // CADASTRAR CLIENTE - SOMENTE ADMIN
+       
         [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> Post(UsuarioDTO usuario)
@@ -128,7 +127,7 @@ namespace DesafioSprint03_Web.Controllers
             }
         }
 
-        // CADASTRAR ADMINISTRADOR - SOMENTE ADMIN
+      
         [Authorize(Roles = "Admin")]
         [HttpPost("cadastrar-admin")]
         public async Task<IActionResult> CadastrarAdministrador(
@@ -152,7 +151,7 @@ namespace DesafioSprint03_Web.Controllers
             }
         }
 
-        // ATUALIZAR USUÁRIO - SOMENTE ADMIN
+        
         [Authorize(Roles = "Admin")]
         [HttpPut("{id}")]
         public async Task<IActionResult> Put(
@@ -192,7 +191,7 @@ namespace DesafioSprint03_Web.Controllers
             }
         }
 
-        // EXCLUIR USUÁRIO - SOMENTE ADMIN
+    
         [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)

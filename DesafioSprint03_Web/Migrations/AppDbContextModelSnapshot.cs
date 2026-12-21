@@ -41,6 +41,9 @@ namespace DesafioSprint03_Web.Migrations
                     b.Property<bool>("Disponivel")
                         .HasColumnType("boolean");
 
+                    b.Property<string>("ImagemUrl")
+                        .HasColumnType("text");
+
                     b.Property<string>("Nome")
                         .IsRequired()
                         .HasColumnType("text");
@@ -116,6 +119,9 @@ namespace DesafioSprint03_Web.Migrations
                         .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ImagemUrl")
+                        .HasColumnType("text");
 
                     b.Property<string>("categoria")
                         .IsRequired()

@@ -36,7 +36,7 @@ namespace DesafioSprint03_Web.Services
             return await _pedidoRepository.ListarPorUsuario(usuarioId);
         }
 
-        // NORMALIZAR CATEGORIAS
+      
         private static string NormalizarCategoria(string? categoria)
         {
             if (string.IsNullOrWhiteSpace(categoria))
@@ -62,7 +62,7 @@ namespace DesafioSprint03_Web.Services
                 .Normalize(NormalizationForm.FormC)
                 .Trim();
 
-            // UNIFICAR SINGULAR E PLURAL
+            
             return texto switch
             {
                 "bebida" => "bebidas",
@@ -73,10 +73,10 @@ namespace DesafioSprint03_Web.Services
             };
         }
 
-        // CRIAR PEDIDO
+        
         public async Task Criar(PedidoDTO pedidoDTO, int usuarioId)
         {
-            // FORMAS DE PAGAMENTO PERMITIDAS
+            
             var formasPermitidas = new[]
             {
                 "Pix",
@@ -93,7 +93,7 @@ namespace DesafioSprint03_Web.Services
                 throw new Exception("Forma de pagamento inválida.");
             }
 
-            // VALIDAR SE EXISTEM PRODUTOS OU COMBOS
+            
             if ((pedidoDTO.Itens == null || !pedidoDTO.Itens.Any()) &&
                 (pedidoDTO.Combos == null || !pedidoDTO.Combos.Any()))
             {
@@ -102,7 +102,7 @@ namespace DesafioSprint03_Web.Services
                 );
             }
 
-            // VALIDAR ENDEREÇO
+            
             if (string.IsNullOrWhiteSpace(pedidoDTO.CEP) ||
                 string.IsNullOrWhiteSpace(pedidoDTO.Logradouro) ||
                 string.IsNullOrWhiteSpace(pedidoDTO.Numero) ||
@@ -127,7 +127,7 @@ namespace DesafioSprint03_Web.Services
                 );
             }
 
-            // MONTAR ENDEREÇO COMPLETO
+           
             var enderecoCompleto =
                 $"{pedidoDTO.Logradouro}, " +
                 $"{pedidoDTO.Numero}, " +
@@ -136,12 +136,12 @@ namespace DesafioSprint03_Web.Services
                 $"{pedidoDTO.Estado}, " +
                 $"{pedidoDTO.CEP}, Brasil";
 
-            // CALCULAR ENTREGA
+         
             var entrega = await _entregaService.CalcularEntrega(
                 enderecoCompleto
             );
 
-            // VALIDAR CIDADE INFORMADA
+      
             var cidadesPermitidas = new[]
             {
                 "Salvador",
@@ -166,7 +166,7 @@ namespace DesafioSprint03_Web.Services
                 );
             }
 
-            // CRIAR PEDIDO
+          
             var pedido = new Pedido
             {
                 usuarioId = usuarioId,
@@ -189,7 +189,7 @@ namespace DesafioSprint03_Web.Services
                 ValorTotal = 0
             };
 
-            // PRODUTOS AVULSOS
+            
             foreach (var itemDTO in pedidoDTO.Itens ?? new List<ItemPedidoDTO>())
             {
                 if (itemDTO.Quantidade <= 0)
@@ -222,7 +222,7 @@ namespace DesafioSprint03_Web.Services
                     lanche.preco * itemDTO.Quantidade;
             }
 
-            // COMBOS
+           
             foreach (var comboDTO in pedidoDTO.Combos ?? new List<PedidoComboDTO>())
             {
                 if (comboDTO.Quantidade <= 0)
@@ -249,13 +249,13 @@ namespace DesafioSprint03_Web.Services
                         $"Selecione os produtos do combo {combo.Nome}."
                     );
 
-                // VALIDAR COMPOSIÇÃO CADASTRADA
+          
                 if (combo.Itens == null || !combo.Itens.Any())
                     throw new Exception(
                         $"O combo {combo.Nome} não possui composição cadastrada."
                     );
 
-                // VALIDAR QUANTIDADES
+             
                 var quantidadeEsperada =
                     combo.Itens.Sum(i => i.Quantidade);
 
@@ -270,7 +270,7 @@ namespace DesafioSprint03_Web.Services
                 var produtosSelecionados =
                     new List<(Lanche Lanche, int Quantidade)>();
 
-                // BUSCAR PRODUTOS SELECIONADOS
+                
                 foreach (var itemDTO in comboDTO.Itens)
                 {
                     if (itemDTO.Quantidade <= 0)
@@ -297,7 +297,7 @@ namespace DesafioSprint03_Web.Services
                     );
                 }
 
-                // COMPARAR CATEGORIAS E QUANTIDADES
+                
                 var quantidadesEsperadas = combo.Itens
                     .GroupBy(i => NormalizarCategoria(i.Categoria))
                     .ToDictionary(
@@ -323,7 +323,6 @@ namespace DesafioSprint03_Web.Services
                         quantidade == regra.Value
                     );
 
-                // DIAGNÓSTICO
                 Console.WriteLine();
                 Console.WriteLine("==================================");
                 Console.WriteLine($"VALIDAÇÃO DO COMBO: {combo.Nome}");
@@ -366,7 +365,7 @@ namespace DesafioSprint03_Web.Services
                 Console.WriteLine("==================================");
                 Console.WriteLine();
 
-                // MENSAGEM DETALHADA
+            
                 if (!composicaoValida)
                 {
                     var esperadas = string.Join(
@@ -400,7 +399,7 @@ namespace DesafioSprint03_Web.Services
                     );
                 }
 
-                // CALCULAR PREÇO DO COMBO
+               
                 var subtotalProdutos = produtosSelecionados
                     .Sum(p => p.Lanche.preco * p.Quantidade);
 
@@ -412,7 +411,7 @@ namespace DesafioSprint03_Web.Services
                         $"O preço calculado do combo {combo.Nome} é inválido."
                     );
 
-                // REGISTRAR COMBO NO PEDIDO
+                
                 var pedidoCombo = new PedidoCombo
                 {
                     ComboId = combo.Id,
@@ -439,11 +438,10 @@ namespace DesafioSprint03_Web.Services
             // SOMAR TAXA DE ENTREGA
             pedido.ValorTotal += pedido.TaxaEntrega;
 
-            // SALVAR PEDIDO
             await _pedidoRepository.Adicionar(pedido);
         }
 
-        // EXCLUIR PEDIDO
+       
         public async Task Excluir(int id)
         {
             var pedido = await _pedidoRepository.BuscarPorId(id);
@@ -454,7 +452,7 @@ namespace DesafioSprint03_Web.Services
             await _pedidoRepository.Excluir(pedido);
         }
 
-        // ATUALIZAR STATUS
+       
         public async Task AtualizarStatus(int id, string status)
         {
             var statusPermitidos = new[]

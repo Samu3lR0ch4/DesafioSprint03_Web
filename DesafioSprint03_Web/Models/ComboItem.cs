@@ -9,10 +9,10 @@ namespace DesafioSprint03_Web.Models
 
         public Combo? Combo { get; set; }
 
-        // Categoria de produto exigida pelo combo.
+     
         public string Categoria { get; set; } = string.Empty;
-
-        // Quantidade de produtos dessa categoria.
+       
+       
         public int Quantidade { get; set; }
     }
 }

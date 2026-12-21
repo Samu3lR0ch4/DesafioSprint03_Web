@@ -16,15 +16,14 @@ namespace DesafioSprint03_Web.Data
         public DbSet<ItemPedido> ItensPedido { get; set; }
         public DbSet<Usuario> Usuarios { get; set; }
 
-        // COMBOS
+     
         public DbSet<Combo> Combos { get; set; }
         public DbSet<ComboItem> ComboItens { get; set; }
 
-        // COMBOS NOS PEDIDOS
+    
         public DbSet<PedidoCombo> PedidoCombos { get; set; }
         public DbSet<PedidoComboItem> PedidoComboItens { get; set; }
 
-        // RECUPERAÇÃO DE SENHA
         public DbSet<RecuperacaoSenha> RecuperacoesSenha { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

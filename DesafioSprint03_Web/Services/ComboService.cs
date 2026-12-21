@@ -8,19 +8,23 @@ namespace DesafioSprint03_Web.Services
     public class ComboService : IComboService
     {
         private readonly IComboRepository _comboRepository;
+        private readonly ISupabaseStorageService _storageService;
 
-        public ComboService(IComboRepository comboRepository)
+        public ComboService(
+            IComboRepository comboRepository,
+            ISupabaseStorageService storageService)
         {
             _comboRepository = comboRepository;
+            _storageService = storageService;
         }
 
-        // LISTAR TODOS OS COMBOS
+      
         public async Task<IEnumerable<Combo>> ListarTodos()
         {
             return await _comboRepository.ListarTodos();
         }
 
-        // BUSCAR COMBO POR ID
+       
         public async Task<Combo?> BuscarPorId(int id)
         {
             var combo = await _comboRepository.BuscarPorId(id);
@@ -31,10 +35,19 @@ namespace DesafioSprint03_Web.Services
             return combo;
         }
 
-        // CRIAR COMBO
         public async Task Criar(ComboDTO comboDTO)
         {
             ValidarCombo(comboDTO);
+
+            string? imagemUrl = null;
+
+            if (comboDTO.Imagem != null)
+            {
+                imagemUrl = await _storageService.EnviarImagemAsync(
+                    comboDTO.Imagem,
+                    "combos"
+                );
+            }
 
             var combo = new Combo
             {
@@ -43,6 +56,7 @@ namespace DesafioSprint03_Web.Services
                 PrecoFixo = comboDTO.PrecoFixo,
                 Desconto = comboDTO.Desconto,
                 Disponivel = true,
+                ImagemUrl = imagemUrl,
                 Itens = comboDTO.Itens.Select(item => new ComboItem
                 {
                     Categoria = item.Categoria.Trim(),
@@ -53,7 +67,7 @@ namespace DesafioSprint03_Web.Services
             await _comboRepository.Adicionar(combo);
         }
 
-        // ATUALIZAR COMBO
+       
         public async Task Atualizar(ComboDTO comboDTO, int id)
         {
             ValidarCombo(comboDTO);
@@ -67,6 +81,15 @@ namespace DesafioSprint03_Web.Services
             combo.Descricao = comboDTO.Descricao?.Trim() ?? string.Empty;
             combo.PrecoFixo = comboDTO.PrecoFixo;
             combo.Desconto = comboDTO.Desconto;
+
+            // Só substitui a imagem se uma nova for enviada.
+            if (comboDTO.Imagem != null)
+            {
+                combo.ImagemUrl = await _storageService.EnviarImagemAsync(
+                    comboDTO.Imagem,
+                    "combos"
+                );
+            }
 
             combo.Itens.Clear();
 
@@ -82,7 +105,6 @@ namespace DesafioSprint03_Web.Services
             await _comboRepository.Atualizar(combo);
         }
 
-        // REMOVER COMBO
         public async Task Remover(int id)
         {
             var combo = await _comboRepository.BuscarPorId(id);
@@ -93,7 +115,7 @@ namespace DesafioSprint03_Web.Services
             await _comboRepository.Excluir(combo);
         }
 
-        // VALIDAR DADOS DO COMBO
+      
         private static void ValidarCombo(ComboDTO comboDTO)
         {
             if (comboDTO == null)
@@ -116,11 +138,11 @@ namespace DesafioSprint03_Web.Services
             if (comboDTO.Desconto < 0)
                 throw new Exception("O desconto não pode ser negativo.");
 
-            // Não permite preço fixo e desconto simultaneamente.
+           
             if (comboDTO.PrecoFixo.HasValue && comboDTO.Desconto > 0)
                 throw new Exception("Um combo não pode ter preço fixo e desconto simultaneamente.");
 
-            // Exige pelo menos uma modalidade de preço.
+            
             if (!comboDTO.PrecoFixo.HasValue && comboDTO.Desconto <= 0)
                 throw new Exception("Informe um preço fixo ou um desconto maior que zero.");
 
@@ -139,7 +161,7 @@ namespace DesafioSprint03_Web.Services
                     throw new Exception("A quantidade de cada categoria deve ser maior que zero.");
             }
 
-            // IMPEDIR CATEGORIAS DUPLICADAS
+           
             var categoriasDuplicadas = comboDTO.Itens
                 .GroupBy(
                     item => item.Categoria.Trim(),

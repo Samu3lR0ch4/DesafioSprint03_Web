@@ -90,7 +90,7 @@ namespace DesafioSprint03_Web.Services
 
             var distanciaKm = rota.Routes[0].Distance / 1000.0;
 
-            // CALCULAR TAXA DE ENTREGA
+         
             var taxa = distanciaKm switch
             {
                 <= 5 => 4.00m,
@@ -128,10 +128,10 @@ namespace DesafioSprint03_Web.Services
 
             var consultas = new List<string>();
 
-            // 1. ENDEREÇO COMPLETO
+           
             consultas.Add(endereco);
 
-            // 2. RUA + BAIRRO + CIDADE
+           
             if (partes.Length >= 4)
             {
                 var logradouro = partes.ElementAtOrDefault(0);
@@ -147,7 +147,7 @@ namespace DesafioSprint03_Web.Services
                 }
             }
 
-            // 3. CEP + CIDADE
+         
             if (!string.IsNullOrWhiteSpace(cep))
             {
                 consultas.Add(
@@ -155,7 +155,7 @@ namespace DesafioSprint03_Web.Services
                 );
             }
 
-            // 4. BAIRRO + CIDADE
+           
             if (!string.IsNullOrWhiteSpace(cidadeInformada) &&
                 partes.Length >= 3)
             {
@@ -234,7 +234,7 @@ namespace DesafioSprint03_Web.Services
                 dados.CityDistrict ??
                 "";
 
-            // NORMALIZAR MUNICÍPIO
+            
             if (cidade.Contains(
                     "Salvador",
                     StringComparison.OrdinalIgnoreCase))
@@ -248,7 +248,7 @@ namespace DesafioSprint03_Web.Services
                 cidade = "Lauro de Freitas";
             }
 
-            // TENTAR IDENTIFICAR MUNICÍPIO PELO ENDEREÇO
+           
             if (string.IsNullOrWhiteSpace(cidade))
             {
                 cidade = dados.CityDistrict ?? "";

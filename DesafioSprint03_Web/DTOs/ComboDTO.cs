@@ -13,6 +13,7 @@ namespace DesafioSprint03_Web.DTOs
         public decimal? PrecoFixo { get; set; }
 
         public decimal Desconto { get; set; }
+        public IFormFile? Imagem { get; set; }
 
         [Required]
         public List<ComboItemDTO> Itens { get; set; }

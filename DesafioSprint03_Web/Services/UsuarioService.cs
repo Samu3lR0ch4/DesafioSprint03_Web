@@ -16,7 +16,7 @@ namespace DesafioSprint03_Web.Services
             _repo = repo;
         }
 
-        // BUSCAR O PRÓPRIO PERFIL
+     
         public async Task<UsuarioResponseDTO> BuscarMeuPerfil(int usuarioId)
         {
             var usuario = await _repo.BuscarPorId(usuarioId);
@@ -36,7 +36,7 @@ namespace DesafioSprint03_Web.Services
             };
         }
 
-        // EDITAR O PRÓPRIO PERFIL
+       
         public async Task AtualizarMeuPerfil(
             int usuarioId,
             UsuarioMeuPerfilDTO dto)
@@ -86,11 +86,11 @@ namespace DesafioSprint03_Web.Services
             usuario.Email = emailNormalizado;
             usuario.Telefone = dto.Telefone?.Trim();
 
-            // O perfil Cliente/Admin não é alterado.
+         
             await _repo.Atualizar(usuario);
         }
 
-        // ALTERAR FOTO DE PERFIL
+     
         public async Task AtualizarFotoPerfil(
             int usuarioId,
             UsuarioFotoPerfilDTO dto)

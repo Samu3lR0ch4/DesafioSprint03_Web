@@ -8,10 +8,14 @@ namespace DesafioSprint03_Web.Services
     public class LancheService : ILancheService
     {
         private readonly ILancheRepository _lancheRepository;
+        private readonly ISupabaseStorageService _storageService;
 
-        public LancheService(ILancheRepository lancheRepository)
+        public LancheService(
+            ILancheRepository lancheRepository,
+            ISupabaseStorageService storageService)
         {
             _lancheRepository = lancheRepository;
+            _storageService = storageService;
         }
 
         public async Task<IEnumerable<Lanche>> ListarTodos()
@@ -32,13 +36,24 @@ namespace DesafioSprint03_Web.Services
                 throw new Exception("Esse produto já está cadastrado.");
             }
 
+            string? imagemUrl = null;
+
+            if (lancheDTO.Imagem != null)
+            {
+                imagemUrl = await _storageService.EnviarImagemAsync(
+                    lancheDTO.Imagem,
+                    "lanches"
+                );
+            }
+
             var lanche = new Lanche
             {
                 nome = lancheDTO.nome,
                 descricao = lancheDTO.descricao,
                 preco = lancheDTO.preco,
                 disponivel = lancheDTO.disponivel,
-                categoria = lancheDTO.categoria
+                categoria = lancheDTO.categoria,
+                ImagemUrl = imagemUrl
             };
 
             await _lancheRepository.Adicionar(lanche);
@@ -69,6 +84,15 @@ namespace DesafioSprint03_Web.Services
             lanche.preco = lancheDTO.preco;
             lanche.disponivel = lancheDTO.disponivel;
             lanche.categoria = lancheDTO.categoria;
+
+            
+            if (lancheDTO.Imagem != null)
+            {
+                lanche.ImagemUrl = await _storageService.EnviarImagemAsync(
+                    lancheDTO.Imagem,
+                    "lanches"
+                );
+            }
 
             await _lancheRepository.Atulizar(lanche);
         }

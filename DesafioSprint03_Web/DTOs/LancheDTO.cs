@@ -1,6 +1,7 @@
 ﻿
 using System.ComponentModel.DataAnnotations;
 using DesafioSprint03_Web.Validations;
+using Microsoft.AspNetCore.Http;
 
 namespace DesafioSprint03_Web.DTOs
 {
@@ -25,5 +26,6 @@ namespace DesafioSprint03_Web.DTOs
             ErrorMessage = "Categoria inválida. Utilize Tradicional, Gourmet ou Bebida."
         )]
         public string categoria { get; set; } = string.Empty;
+        public IFormFile? Imagem { get; set; }
     }
 }

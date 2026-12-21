@@ -22,7 +22,7 @@ namespace DesafioSprint03_Web.Controllers
             _entregaService = entregaService;
         }
 
-        // LISTAR PEDIDOS
+  
         [Authorize(Roles = "Cliente,Admin")]
         [HttpGet]
         public async Task<IActionResult> Get()
@@ -43,7 +43,7 @@ namespace DesafioSprint03_Web.Controllers
             return Ok(await _pedidoService.ListarPorUsuario(usuarioId));
         }
 
-        // CALCULAR TAXA DE ENTREGA
+     
         [Authorize(Roles = "Cliente,Admin")]
         [HttpPost("calcular-entrega")]
         public async Task<IActionResult> CalcularEntrega(
@@ -78,7 +78,7 @@ namespace DesafioSprint03_Web.Controllers
             }
         }
 
-        // CRIAR PEDIDO
+     
         [Authorize(Roles = "Cliente,Admin")]
         [HttpPost]
         public async Task<IActionResult> Post(
@@ -109,7 +109,7 @@ namespace DesafioSprint03_Web.Controllers
             }
         }
 
-        // ATUALIZAR STATUS DO PEDIDO
+      
         [Authorize(Roles = "Admin")]
         [HttpPut("{id}/status")]
         public async Task<IActionResult> AtualizarStatus(
@@ -131,7 +131,7 @@ namespace DesafioSprint03_Web.Controllers
             }
         }
 
-        // EXCLUIR PEDIDO
+       
         [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> Excluir(int id)

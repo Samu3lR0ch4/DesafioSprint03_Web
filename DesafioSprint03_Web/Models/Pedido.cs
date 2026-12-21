@@ -20,7 +20,7 @@ namespace DesafioSprint03_Web.Models
 
         public decimal ValorTotal { get; set; }
 
-        // Endereço de entrega
+     
         [Required]
         public string CEP { get; set; } = string.Empty;
 
@@ -43,7 +43,7 @@ namespace DesafioSprint03_Web.Models
 
         public string? Referencia { get; set; }
 
-        // Dados calculados da entrega
+     
         public decimal DistanciaKm { get; set; }
 
         public decimal TaxaEntrega { get; set; }
